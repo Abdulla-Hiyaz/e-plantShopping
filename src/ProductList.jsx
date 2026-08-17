@@ -216,7 +216,14 @@ function ProductList({ onHomeClick }) {
             ]
         }
     ];
+    const handleAddToCart = (product) => {
+        dispatch(addItem(product));
     
+        setAddedToCart((prevState) => ({
+            ...prevState,
+            [product.name]: true,
+        }));
+    };
     const styleObj = {
         backgroundColor: '#4CAF50',
         color: '#fff!important',
@@ -306,9 +313,13 @@ function ProductList({ onHomeClick }) {
                         {plant.cost}
                     </div>
 
-                    <button className="product-button">
-                        Add to Cart
-                    </button>
+                    <button
+    className="product-button"
+    onClick={() => handleAddToCart(plant)}
+    disabled={addedToCart[plant.name]}
+>
+    {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
+</button>
                 </div>
             ))}
         </div>
